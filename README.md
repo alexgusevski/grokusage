@@ -4,6 +4,8 @@
 
 Inspired by [ccusage](https://github.com/ccusage/ccusage).
 
+I made this entirely with Grok Build and in just a few prompts so use at your own risk.
+
 ## Quick Start
 
 ```bash
