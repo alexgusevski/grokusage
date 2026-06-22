@@ -13,6 +13,7 @@ export type DayRecord = {
 export type UsageReport = {
   daily: Record<string, DayRecord>;
   allTime: TokenUsage;
+  byModel: Record<string, TokenUsage>;
 };
 
 export function emptyUsage(): TokenUsage {

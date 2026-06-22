@@ -28,6 +28,7 @@ export async function parseLog(path: string): Promise<UsageReport> {
   const modelByPid = new Map<number, string>();
   const daily: UsageReport["daily"] = {};
   const allTime = emptyUsage();
+  const byModel: UsageReport["byModel"] = {};
 
   const stream = createReadStream(path, { encoding: "utf8" });
   const rl = createInterface({ input: stream, crlfDelay: Infinity });
@@ -89,7 +90,18 @@ export async function parseLog(path: string): Promise<UsageReport> {
       modelId,
       computeCost,
     );
+    if (!byModel[modelId]) {
+      byModel[modelId] = emptyUsage();
+    }
+    addUsage(
+      byModel[modelId],
+      promptTokens,
+      cachedPromptTokens,
+      completionTokens,
+      modelId,
+      computeCost,
+    );
   }
 
-  return { daily, allTime };
+  return { daily, allTime, byModel };
 }
